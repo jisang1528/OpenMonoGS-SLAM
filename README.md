@@ -1,1 +1,1 @@
-# SelfSplat project page
+# OpenMonoGS-SLAM project page

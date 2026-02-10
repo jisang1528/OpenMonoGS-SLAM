@@ -2,6 +2,19 @@ body {
   font-family: 'Noto Sans', sans-serif;
 }
 
+.hero-title {
+  background:
+    radial-gradient(circle at 50% 15%, rgba(120, 160, 255, 0.18), transparent 60%),
+    linear-gradient(180deg, #f8fafc 0%, #eef3f8 100%),
+    radial-gradient(#d7e1ef 1px, transparent 1px);
+  background-size: auto, auto, 24px 24px;
+  background-position: center, center, 0 0;
+}
+
+.hero-title .hero-body {
+  background: transparent;
+}
+
 
 .footer .icon-link {
     font-size: 25px;
@@ -115,7 +128,7 @@ body {
 }
 
 .results-carousel .item {
-  margin: 5px;
+  margin: 12px;
   overflow: hidden;
   border: 1px solid #bbb;
   border-radius: 10px;
@@ -124,7 +137,78 @@ body {
 }
 
 .results-carousel video {
+  width: 100%;
   margin: 0;
+  display: block;
+}
+
+.qualitative-title {
+  margin-bottom: 0.5rem;
+}
+
+.qualitative-caption {
+  margin-bottom: 1rem;
+}
+
+.qualitative-section + .qualitative-section {
+  margin-top: 2rem;
+}
+
+.results-carousel-wrap {
+  width: 100%;
+  max-width: 85%;
+  margin: 0 auto;
+}
+
+.qualitative-title,
+.qualitative-caption {
+  max-width: 85%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.qualitative-section .results-carousel .item {
+  margin: 4px;
+}
+
+.hero-video-crop {
+  width: 70%;
+  margin: 0 auto 0.0rem;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.hero-video-section {
+  background: #fff;
+}
+
+.hero-video-section .hero-body {
+  padding-bottom: 0.5rem;
+}
+
+.abstract-section {
+  padding-top: 1.5rem;
+  background: #f5f5f5;
+}
+
+.section-divider {
+  width: 60%;
+  height: 1px;
+  border: 0;
+  background: #e0e0e0;
+  margin: 0.25rem auto;
+}
+
+.qualitative-section {
+  background: #fff !important;
+}
+
+.qualitative-section .hero-body {
+  background: #fff !important;
+}
+
+.qualitative-section .container {
+  background: #fff !important;
 }
 
 

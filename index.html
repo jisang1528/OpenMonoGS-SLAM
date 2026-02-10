@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8">
-  <title>SelfSplat</title>
+  <title>OpenMonoGS-SLAM</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -39,28 +39,23 @@
 
 </head>
 <body>
-  <section class="hero">
+  <section class="hero hero-title">
     <div class="hero-body">
       <div class="container is-max-desktop">
         <div class="columns is-centered">
           <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title"><span class="depth">SelfSplat</span>: Pose-Free and 3D Prior-Free Generalizable 3D Gaussian Splatting</h1>
-            <h1 class="title is-1 publication-title" style="font-size: 150%;">CVPR 2025</h1>
+            <h1 class="title is-1 publication-title"><span style="color: rgb(255, 120, 120);">Open</span><span style="color: rgb(120, 220, 120);">Mono</span><span style="color: rgb(120, 170, 255);">GS-SLAM</span>: Monocular Gaussian Splatting SLAM
+with Open-set Semantics</h1>
+            <!-- <h1 class="title is-1 publication-title" style="font-size: 150%;">CVPR 2025</h1> -->
             <div class="is-size-5 publication-authors">
               <span class="author-block">
-                <A href="https://gynjn.github.io/info/">Gyeongjin Kang</A><sup>1</sup><sup>*</sup>,</span>
+                <A href="https://github.com/Yoo-jisang">Jisang Yoo</A><sup>1</sup>,</span>
               <span class="author-block">
-                <A href="https://github.com/Yoo-jisang">Jisang Yoo</A><sup>1</sup><sup>*</sup>,</span>
+                <A href="https://gynjn.github.io/info/">Gyeongjin Kang</A><sup>1</sup>,</span>
               <span class="author-block">
-                <A href="https://github.com/Kanadae">Jihyeon Park</A><sup>1</sup>,</span>
+                <A href="https://github.com/Ko-Lani">Hyun-kyu Ko</A><sup>1</sup>,</span>
               <span class="author-block">
-                <A href="https://github.com/stnamjef">Seungtae Nam</A><sup>2</sup>,</span>
-              <span class="author-block">
-                <A href="https://gynjn.github.io/selfsplat/">Hyeonsoo Im</A><sup>3</sup>,</span> <br>
-              <span class="author-block">
-                <A href="https://gynjn.github.io/selfsplat/">Sangheon Shin</A><sup>3</sup>,</span>
-                <span class="author-block">
-                  <A href="https://kuaicv.com/professor/?theme=pub/antoniau0026hide_banners=true">Sangpil Kim</A><sup>4</sup>,</span>
+                <A href="https://bogus2000.github.io/">Hyeonwoo Yu</A><sup>1</sup>,</span>
               <span class="author-block">
                 <A href="https://silverbottlep.github.io/">Eunbyung Park</A><sup>2</sup><sup>†</sup></span>
 
@@ -69,12 +64,10 @@
             <div class="is-size-5 publication-authors">
               <span class="author-block" style="margin-right: 40px;">Sungkyunkwan University<sup>1</sup></span>
               <span class="author-block" style="margin-right: 40px;">Yonsei University<sup>2</sup></span>
-              <span class="author-block" style="margin-right: 40px;">Hanhwa Systems<sup>3</sup></span>
-              <span class="author-block" style="margin-right: 40px;">Korea University<sup>4</sup></span>
             </div>
             <div class="column has-text-centered">
                 <span class="link-block">
-                <a href="https://arxiv.org/abs/2411.17190"
+                <a href="https://arxiv.org/abs/2512.08625"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
                       <i class="fas fa-file-pdf"></i>
@@ -83,7 +76,7 @@
                 </a>
                 </span>
                 <!-- Code Link. -->
-                <span class="link-block">
+                <!-- <span class="link-block">
                   <a href="https://github.com/Gynjn/selfsplat"
                     class="external-link button is-normal is-rounded is-dark">
                     <span class="icon">
@@ -91,7 +84,7 @@
                     </span>
                     <span>Code</span>
                   </a>
-                </span>
+                </span> -->
               </div>
 
             </div>
@@ -101,58 +94,112 @@
     </div>
   </section>
 
-  <section class="hero is-light is-small">
+  <section class="hero is-small section-gap hero-video-section">
+    <div class="hero-body">
+      <div class="container">
+        <div class="has-text-centered">
+          <div class="hero-video-crop">
+            <video autoplay muted loop playsinline>
+              <source src="./static/videos/Replica/main/OpenMonoGS-SLAM-proj_final.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- <hr class="section-divider"> -->
+
+  <section class="section abstract-section">
+    <div class="container is-max-desktop">
+      <!-- Abstract. -->
+    <!-- abstract -->
+    <p class="title is-3 mt-5 has-text-centered"> Abstract </p>
+    <h2 class="title is-3" style="text-align: center; font-size: 125%;">
+      <span style="color: red;">TL;DR:</span> We present OpenMonoGS-SLAM, enabling monocular 3DGS SLAM with open-set semantics via VFMs, without depth or 3D semantic supervision.
+  </h2>
+    <p class="content is-size-6 has-text-left">
+      Simultaneous Localization and Mapping (SLAM) is a foundational component in robotics, AR/VR, and autonomous systems. With the rising focus on spatial AI in recent years, combining SLAM with semantic understanding has become increasingly important for enabling intelligent perception and interaction. Recent efforts have explored this integration, but they often rely on depth sensors or closed-set semantic models, limiting their scalability and adaptability in open-world environments. In this work, we present OpenMonoGS-SLAM, the first monocular SLAM framework that unifies 3D Gaussian Splatting (3DGS) with open-set semantic understanding. To achieve our goal, we leverage recent advances in Visual Foundation Models (VFMs), including MASt3R for visual geometry and SAM and CLIP for open-vocabulary semantics. These models provide robust generalization across diverse tasks, enabling accurate monocular camera tracking and mapping, as well as a rich understanding of semantics in open-world environments. Our method operates without any depth input or 3D semantic ground truth, relying solely on self-supervised learning objectives. Furthermore, we propose a memory mechanism specifically designed to manage high-dimensional semantic features, which effectively constructs Gaussian semantic feature maps, leading to strong overall performance. Experimental results demonstrate that our approach achieves performance comparable to or surpassing existing baselines in both closed-set and open-set segmentation tasks, all without relying on supplementary sensors such as depth maps or semantic annotations.
+    </p>
+      <!--/ Abstract. -->
+
+      <!-- Paper video. -->
+    </div>
+  </section>
+
+
+
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <!-- Concurrent Work. -->
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full-width">
+          <h2 class="title is-3">System Overview</h2>
+          <div class="content has-text-justified">
+            <img src="./static/images/main_fig.jpg">
+            <p align="justify"><b> Top: </b> Given the previous keyframe and the current frame, MASt3R estimates a point map. The 3D Gaussian scene is initialized by assigning each point with Gaussian attributes and a learnable semantic feature vector. Differentiable rendering produces an RGB image and a semantic feature map, supervised by the ground-truth RGB image and multi-scale SAM masks, respectively. <b> Bottom: </b> When the current frame becomes a new keyframe, SAM predicts instance masks and masked CLIP features are extracted from the RGB image. These features update the memory bank online and provide targets for the language-guided loss. Memory attention then retrieves high-dimensional semantics to refine the Gaussian semantic map.
+            <!-- <img src="./static/images/sub_figure_architecture_font_up.jpg" style="width:100%; display: block; margin: 0 auto;">
+            <p align="justify">Matching-aware pose network (a) and depth refinement module (b). We leverage cross-view features from input images to achieve accurate camera pose estimation, and use these estimated poses to further refine the depth maps with spatial awareness.              -->
+              </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="hero is-small section-gap qualitative-section">
     <div class="hero-body">
       <div class="container">
         <div class=" has-text-centered">
-          <h2 class="title is-3">Qualitative Results</h2>
-          <h2 class="title is-3" style="text-align: center; font-size: 130%; margin-bottom: -0.1%;">RE10k (256 x 256)</h2>
-          <div id="results-carousel" class="carousel results-carousel" data-slides-to-show="3">
+          <h2 class="title is-3 qualitative-title">Novel-view Synthesis</h2>
+          <div class="results-carousel-wrap">
+            <div id="results-carousel" class="carousel results-carousel" data-slides-to-show="3">
             <div class="item item-steve">
               <video poster="" id="steve" autoplay controls muted loop playsinline height="100%">
-                <source src="./static/videos/re10k/0.mp4"
+                <source src="./static/videos/Replica/rendered/rendered_room0_gt.h264.mp4"
                         type="video/mp4">
               </video>
             </div>
-            <div class="item item-chair-tp">
+            <!-- <div class="item item-chair-tp">
               <video poster="" id="chair-tp" autoplay controls muted loop playsinline height="100%">
-                <source src="./static/videos/re10k/1.mp4"
+                <source src="./static/videos/Replica/rendered_room1_gt.h264.mp4"
                         type="video/mp4">
               </video>
-            </div>
+            </div> -->
             <div class="item item-shiba">
               <video poster="" id="shiba" autoplay controls muted loop playsinline height="100%">
-                <source src="./static/videos/re10k/2.mp4"
+                <source src="./static/videos/Replica/rendered/rendered_room2_gt.h264.mp4"
                         type="video/mp4">
               </video>
             </div>
             <div class="item item-fullbody">
               <video poster="" id="fullbody" autoplay controls muted loop playsinline height="100%">
-                <source src="./static/videos/re10k/3.mp4"
+                <source src="./static/videos/Replica/rendered/rendered_office0_gt.h264.mp4"
                         type="video/mp4">
               </video>
             </div>
             <div class="item item-toby">
               <video poster="" id="toby" autoplay controls muted loop playsinline height="100%">
-                <source src="./static/videos/re10k/4.mp4"
+                <source src="./static/videos/Replica/rendered/rendered_office1_gt.h264.mp4"
                         type="video/mp4">
               </video>
             </div>
             <div class="item item-toby">
               <video poster="" id="toby" autoplay controls muted loop playsinline height="100%">
-                <source src="./static/videos/re10k/5.mp4"
+                <source src="./static/videos/Replica/rendered/rendered_office2_gt.h264.mp4"
                         type="video/mp4">
               </video>
             </div>    
             <div class="item item-steve">
               <video poster="" id="steve" autoplay controls muted loop playsinline height="100%">
-                <source src="./static/videos/re10k/6.mp4"
+                <source src="./static/videos/Replica/rendered/rendered_office3_gt.h264.mp4"
                         type="video/mp4">
               </video>
             </div>
             <div class="item item-chair-tp">
               <video poster="" id="chair-tp" autoplay controls muted loop playsinline height="100%">
-                <source src="./static/videos/re10k/7.mp4"
+                <source src="./static/videos/Replica/rendered/rendered_office4_gt.h264.mp4"
                         type="video/mp4">
               </video>
             </div>
@@ -180,63 +227,66 @@
                         type="video/mp4">
               </video>
             </div>                         -->
+            </div>
           </div>
+          <p class="content is-size-6 qualitative-caption">Qualitative results of novel view synthesis on the Replica dataset.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="hero is-light is-small">
+  <section class="hero is-small section-gap qualitative-section">
     <div class="hero-body">
       <div class="container">
         <div class=" has-text-centered">
-          <h2 class="title is-3" style="text-align: center; font-size: 130%; margin-top: -2%; margin-bottom: -0.1%;">ACID (256 x 256)</h2>
-          <div id="results-carousel" class="carousel results-carousel" data-slides-to-show="3">
+          <h2 class="title is-3 qualitative-title">Class-agnostic Prompt Segmentation</h2>
+          <div class="results-carousel-wrap">
+            <div id="results-carousel" class="carousel results-carousel" data-slides-to-show="3">
             <div class="item item-steve">
               <video poster="" id="steve" autoplay controls muted loop playsinline height="100%">
-                <source src="./static/videos/acid/0.mp4"
+                <source src="./static/videos/Replica/class_agnostic_segmentation/pred_mask_with_legend_room0.h264.mp4"
                         type="video/mp4">
               </video>
             </div>
-            <div class="item item-chair-tp">
+            <!-- <div class="item item-chair-tp">
               <video poster="" id="chair-tp" autoplay controls muted loop playsinline height="100%">
-                <source src="./static/videos/acid/1.mp4"
+                <source src="./static/videos/Replica/class_agnostic_segmentation/pred_mask_with_legend_room1.h264.mp4"
                         type="video/mp4">
               </video>
-            </div>
+            </div> -->
             <div class="item item-shiba">
               <video poster="" id="shiba" autoplay controls muted loop playsinline height="100%">
-                <source src="./static/videos/acid/2.mp4"
+                <source src="./static/videos/Replica/class_agnostic_segmentation/pred_mask_with_legend_room2.h264.mp4"
                         type="video/mp4">
               </video>
             </div>
             <div class="item item-fullbody">
               <video poster="" id="fullbody" autoplay controls muted loop playsinline height="100%">
-                <source src="./static/videos/acid/3.mp4"
+                <source src="./static/videos/Replica/class_agnostic_segmentation/pred_mask_with_legend_office0.h264.mp4"
                         type="video/mp4">
               </video>
             </div>
             <div class="item item-toby">
               <video poster="" id="toby" autoplay controls muted loop playsinline height="100%">
-                <source src="./static/videos/acid/4.mp4"
+                <source src="./static/videos/Replica/class_agnostic_segmentation/pred_mask_with_legend_office1.h264.mp4"
                         type="video/mp4">
               </video>
             </div>
             <div class="item item-toby">
               <video poster="" id="toby" autoplay controls muted loop playsinline height="100%">
-                <source src="./static/videos/acid/5.mp4"
+                <source src="./static/videos/Replica/class_agnostic_segmentation/pred_mask_with_legend_office2.h264.mp4"
                         type="video/mp4">
               </video>
             </div>    
             <div class="item item-steve">
               <video poster="" id="steve" autoplay controls muted loop playsinline height="100%">
-                <source src="./static/videos/acid/6.mp4"
+                <source src="./static/videos/Replica/class_agnostic_segmentation/pred_mask_with_legend_office3.h264.mp4"
                         type="video/mp4">
               </video>
             </div>
             <div class="item item-chair-tp">
               <video poster="" id="chair-tp" autoplay controls muted loop playsinline height="100%">
-                <source src="./static/videos/acid/7.mp4"
+                <source src="./static/videos/Replica/class_agnostic_segmentation/pred_mask_with_legend_office4.h264.mp4"
                         type="video/mp4">
               </video>
             </div>
@@ -264,55 +314,48 @@
                         type="video/mp4">
               </video>
             </div>                         -->
+            </div>
           </div>
+          <p class="content is-size-6 qualitative-caption">Qualitative results of Class-agnostic prompt segmentation on the Replica dataset. Qualitative results of class-agnostic prompt segmentation on the Replica dataset. Once the 3D semantic features are projected into a 2D map, cosine similarity is computed between the per-pixel 2D features and the sampled point features from all classes in the scene. Thresholding the resulting similarity maps produces the final segmentation masks.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="hero is-light is-small">
+  <section class="hero is-small section-gap qualitative-section">
     <div class="hero-body">
       <div class="container">
         <div class=" has-text-centered">
-          <h2 class="title is-3" style="text-align: center; font-size: 130%; margin-top: -2%; margin-bottom: -0.1%;">DL3DV (256 x 448)</h2>
-          <div id="results-carousel" class="carousel results-carousel" data-slides-to-show="2">
+          <h2 class="title is-3 qualitative-title">Open-set Semantic Segmentation</h2>
+          <div class="results-carousel-wrap">
+            <div id="results-carousel" class="carousel results-carousel" data-slides-to-show="3">
             <div class="item item-steve">
               <video poster="" id="steve" autoplay controls muted loop playsinline height="100%">
-                <source src="./static/videos/dl3dv/0.mp4"
+                <source src="./static/videos/Scannet/prompt_results_major_one_v2_scene0097_00.h264.mp4"
                         type="video/mp4">
               </video>
             </div>
             <div class="item item-chair-tp">
               <video poster="" id="chair-tp" autoplay controls muted loop playsinline height="100%">
-                <source src="./static/videos/dl3dv/1.mp4"
+                <source src="./static/videos/Scannet/prompt_results_major_one_v2_scene0035_00.h264.mp4"
                         type="video/mp4">
               </video>
             </div>
             <div class="item item-shiba">
               <video poster="" id="shiba" autoplay controls muted loop playsinline height="100%">
-                <source src="./static/videos/dl3dv/2.mp4"
+                <source src="./static/videos/Scannet/prompt_results_major_one_v2_scene0518_00.h264.mp4"
                         type="video/mp4">
               </video>
             </div>
             <div class="item item-fullbody">
               <video poster="" id="fullbody" autoplay controls muted loop playsinline height="100%">
-                <source src="./static/videos/dl3dv/3.mp4"
+                <source src="./static/videos/Scannet/prompt_results_major_one_v2_scene0297_00.h264.mp4"
                         type="video/mp4">
               </video>
             </div>
-            <div class="item item-toby">
-              <video poster="" id="toby" autoplay controls muted loop playsinline height="100%">
-                <source src="./static/videos/dl3dv/4.mp4"
-                        type="video/mp4">
-              </video>
             </div>
-            <div class="item item-toby">
-              <video poster="" id="toby" autoplay controls muted loop playsinline height="100%">
-                <source src="./static/videos/dl3dv/5.mp4"
-                        type="video/mp4">
-              </video>
-            </div>                        
           </div>
+          <p class="content is-size-6 qualitative-caption">Qualitative results of Open-set semantic segmentation on the ScanNet dataset. The text prompt for the current frame is used to query the rendered 2D feature map. The resulting similarity map is then thresholded to obtain the final segmentation mask.</p>
         </div>
       </div>
     </div>
@@ -346,49 +389,9 @@
     </div>
   <h2 class="title is-3" style="text-align: center; font-size: 130%; margin-top: -4%;">DL3DV</h2>
   </div>   -->
-
-
-  <section class="section">
-    <div class="container is-max-desktop">
-      <!-- Abstract. -->
-    <!-- abstract -->
-    <p class="title is-3 mt-5 has-text-centered"> Abstract </p>
-    <h2 class="title is-3" style="text-align: center; font-size: 125%;">
-      <span style="color: red;">TL;DR:</span> We present SelfSplat, enabling 3D reconstruction from unposed images without any 3D priors.
-  </h2>
-    <p class="content is-size-6 has-text-left">
-      We propose <b>SelfSplat</b>, a novel 3D Gaussian Splatting model designed to perform pose-free and 3D prior-free generalizable 3D reconstruction from unposed multi-view images. These settings are inherently ill-posed due to the lack of ground-truth data, learned geometric information, and the need to achieve accurate 3D reconstruction without finetuning, making it difficult for conventional methods to achieve high-quality results. Our model addresses these challenges by effectively integrating explicit 3D representations with self-supervised depth and pose estimation techniques, resulting in reciprocal improvements in both pose accuracy and 3D reconstruction quality. Furthermore, we incorporate a matching-aware pose estimation network and a depth refinement module to enhance geometry consistency across views, ensuring more accurate and stable 3D reconstructions. To present the performance of our method, we evaluated it on large-scale real-world datasets, including RealEstate10K, ACID, and DL3DV. SelfSplat achieves superior results over previous state-of-the-art methods in both appearance and geometry quality, also demonstrates strong cross-dataset generalization capabilities. Extensive ablation studies and analysis also validate the effectiveness of our proposed methods.
-    </p>
-      <!--/ Abstract. -->
-
-      <!-- Paper video. -->
-    </div>
-  </section>
-
-
-
-
-  <section class="section">
-    <div class="container is-max-desktop">
-      <!-- Concurrent Work. -->
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-full-width">
-          <h2 class="title is-3">Pipeline</h2>
-          <div class="content has-text-justified">
-            <img src="./static/images/main_final_redx.jpg">
-            <p align="justify">Given unposed multi-view images as input, we predict depth and Gaussian attributes from the images, as well as the relative camera poses between them. We unify a self-supervised depth estimation framework with explicit 3D representation achieving accurate scene reconstruction.</p>
-            <img src="./static/images/sub_figure_architecture_font_up.jpg" style="width:100%; display: block; margin: 0 auto;">
-            <p align="justify">Matching-aware pose network (a) and depth refinement module (b). We leverage cross-view features from input images to achieve accurate camera pose estimation, and use these estimated poses to further refine the depth maps with spatial awareness.             
-              </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
   
-  <section class="section">
+  <!-- <section class="section">
     <div class="container is-max-desktop">
-      <!-- Concurrent Work. -->
       <div class="columns is-centered has-text-centered">
         <div class="column is-full-width">
           <h2 class="title is-3">Qualitative Comparisons</h2>
@@ -458,7 +461,6 @@
 
   <section class="section">
     <div class="container is-max-desktop">
-      <!-- Concurrent Work. -->
       <div class="columns is-centered has-text-centered">
         <div class="column is-full-width">
           <h2 class="title is-3">Fusion and 3D Gaussian prediction Module</h2>
@@ -487,18 +489,18 @@
       id: '#example5'
     });
 
-  </script>
+  </script> -->
 
 
 <section class="section" id="BibTeX">
   <div class="container is-max-desktop content">
     <h2 class="title">BibTeX</h2>
     <pre><code>
-@article{kang2024selfsplat,
-  title={SelfSplat: Pose-Free and 3D Prior-Free Generalizable 3D Gaussian Splatting},
-  author={Kang, Gyeongjin and Yoo, Jisang and Park, Jihyeon and Nam, Seungtae and Im, Hyeonsoo and Shin, Sangheon and Kim, Sangpil and Park, Eunbyung},
-  journal={arXiv preprint arXiv:2411.17190},
-  year={2024}
+@article{yoo2025openmonogs,
+  title={OpenMonoGS-SLAM: Monocular Gaussian Splatting SLAM with Open-set Semantics},
+  author={Yoo, Jisang and Kang, Gyeongjin and Ko, Hyun-kyu and Yu, Hyeonwoo and Park, Eunbyung},
+  journal={arXiv preprint arXiv:2512.08625},
+  year={2025}
 }
     </code></pre>
   </div>
@@ -507,18 +509,18 @@
   <footer class="footer">
     <div class="container">
       <div class="content has-text-centered">
-        <a class="icon-link" href="https://arxiv.org/abs/2411.17190">
+        <a class="icon-link" href="https://arxiv.org/abs/2512.08625">
           <i class="fas fa-file-pdf"></i>
         </a>
-        <a class="icon-link" href="https://github.com/Gynjn/selfsplat" class="external-link" disabled>
+        <!-- <a class="icon-link" href="https://github.com/Gynjn/selfsplat" class="external-link" disabled>
           <i class="fab fa-github"></i>
-        </a>
+        </a> -->
       </div>
       <div class="columns is-centered">
         <div class="column is-8">
           <div class="content">
             <p>
-              This website borrowed template from <a href="https://github.com/nerfies/nerfies.github.io">nerfies</a> and <a href="https://github.com/haofeixu/haofeixu.github.io/tree/master/depthsplat">depthsplat</a>.
+              This website borrowed template from <a href="https://github.com/nerfies/nerfies.github.io">nerfies</a> and <a href="https://github.com/Gynjn/selfsplat/tree/page">selfsplat</a>.
             </p>
           </div>
         </div>
